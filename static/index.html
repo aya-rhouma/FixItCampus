@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123c35">
+  <title>FixIt Campus — Signalements</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="FixIt Campus, accueil">
+      <span class="brand-mark">F</span>
+      <span>FixIt <strong>Campus</strong><small>Votre campus, mieux entretenu.</small></span>
+    </a>
+    <div id="account-bar" class="account-bar" hidden>
+      <span id="account-name"></span>
+      <button id="profile-button" class="button button-quiet" type="button">Profil</button>
+      <button id="notifications-button" class="button button-quiet" type="button">Notifications <span id="unread-count" class="badge"></span></button>
+      <button id="logout-button" class="button button-quiet" type="button">Déconnexion</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">LE CAMPUS PREND SOIN DE VOUS</p>
+        <h1>Un problème sur le campus ?<br><span>On s'en occupe.</span></h1>
+        <p>Signalez un incident en quelques instants et suivez son traitement par les équipes du campus.</p>
+        <div class="hero-points"><span>✓ Suivi transparent</span><span>✓ Équipe informée</span><span>✓ Historique conservé</span></div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-card art-card-back"></div>
+        <div class="art-card art-card-front"><span class="art-icon">⌁</span><span class="art-line"></span><span class="art-line short"></span><span class="art-status">Signalement suivi <b>●</b></span></div>
+        <span class="spark spark-one">✳</span><span class="spark spark-two">✳</span>
+      </div>
+    </section>
+
+    <section id="auth-section" class="auth-layout">
+      <div class="intro-card">
+        <p class="eyebrow">BIENVENUE</p>
+        <h2>Un campus plus agréable commence par un signalement.</h2>
+        <p>Connectez-vous pour créer une demande, ajouter une photo et échanger avec le service de maintenance.</p>
+        <div class="intro-note"><span class="note-icon">i</span><span>Votre espace vous permet de retrouver toutes vos demandes et leurs mises à jour.</span></div>
+      </div>
+      <div class="panel auth-panel">
+        <div class="tabs" role="tablist">
+          <button class="tab active" id="login-tab" type="button" role="tab" aria-selected="true">Connexion</button>
+          <button class="tab" id="register-tab" type="button" role="tab" aria-selected="false">Créer un compte</button>
+        </div>
+        <form id="login-form" class="form-stack">
+          <label>Email universitaire<input name="email" type="email" autocomplete="email" required placeholder="prenom.nom@universite.fr"></label>
+          <label>Mot de passe<input name="password" type="password" autocomplete="current-password" required></label>
+          <button class="button button-primary full-width" type="submit">Se connecter <span>→</span></button>
+        </form>
+        <form id="register-form" class="form-stack" hidden>
+          <div class="field-row">
+            <label>Prénom<input name="first_name" autocomplete="given-name" required maxlength="80"></label>
+            <label>Nom<input name="last_name" autocomplete="family-name" required maxlength="80"></label>
+          </div>
+          <label>Email universitaire<input name="email" type="email" autocomplete="email" required placeholder="prenom.nom@universite.fr"></label>
+          <label>Mot de passe <span class="label-hint">10 caractères minimum</span><input name="password" type="password" autocomplete="new-password" minlength="10" required></label>
+          <button class="button button-primary full-width" type="submit">Créer mon compte <span>→</span></button>
+        </form>
+        <p id="auth-message" class="form-message" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section id="app-section" hidden>
+      <div class="section-heading">
+        <div><p class="eyebrow">VOTRE ESPACE</p><h2 id="welcome-heading">Mes signalements</h2></div>
+        <button id="new-ticket-button" class="button button-primary" type="button">＋ Nouveau signalement</button>
+      </div>
+      <div class="stats-grid">
+        <article class="stat-card"><span class="stat-icon stat-open">◷</span><span class="stat-label">Ouverts</span><strong id="open-count">0</strong></article>
+        <article class="stat-card"><span class="stat-icon stat-progress">↗</span><span class="stat-label">En cours</span><strong id="progress-count">0</strong></article>
+        <article class="stat-card"><span class="stat-icon stat-done">✓</span><span class="stat-label">Résolus</span><strong id="resolved-count">0</strong></article>
+        <article class="stat-card"><span class="stat-icon stat-notice">✳</span><span class="stat-label">À lire</span><strong id="notice-count">0</strong></article>
+      </div>
+      <div class="content-grid">
+        <section class="panel tickets-panel">
+          <div class="panel-heading"><div><h3 id="tickets-heading">Signalements récents</h3><p>Consultez le détail et les dernières mises à jour.</p></div>
+            <div class="filters"><input id="ticket-search" type="search" placeholder="Rechercher un ticket…" aria-label="Rechercher"><select id="status-filter" aria-label="Filtrer par statut"><option value="">Tous les statuts</option><option>NOUVEAU</option><option>A_VALIDER</option><option>ASSIGNE</option><option>EN_COURS</option><option>EN_ATTENTE</option><option>RESOLU</option><option>CLOTURE</option><option>REJETE</option></select><select id="category-filter" aria-label="Filtrer par catégorie"><option value="">Toutes les catégories</option></select><select id="building-filter" aria-label="Filtrer par bâtiment"><option value="">Tous les bâtiments</option></select><select id="priority-filter" aria-label="Filtrer par priorité"><option value="">Toutes les priorités</option><option value="faible">Faible</option><option value="normale">Normale</option><option value="elevee">Élevée</option><option value="urgente">Urgente</option></select><label id="assigned-filter-wrap" class="checkbox-label" hidden><input id="assigned-filter" type="checkbox"> Mes tickets</label></div>
+          </div>
+          <div id="tickets-list" class="ticket-list"></div>
+          <p id="empty-tickets" class="empty-state" hidden>Aucun signalement pour le moment. Créez votre première demande.</p>
+        </section>
+        <aside class="panel quick-panel">
+          <div class="quick-icon">✳</div><h3>Comment ça marche ?</h3>
+          <ol class="steps"><li><b>Décrivez</b><span>Indiquez le problème et son emplacement.</span></li><li><b>Suivez</b><span>Retrouvez les échanges et le statut du ticket.</span></li><li><b>Confirmez</b><span>Rouvrez la demande si le problème persiste.</span></li></ol>
+          <div id="staff-tools" class="staff-tools" hidden><div class="divider"></div><p class="eyebrow">ESPACE ÉQUIPE</p><button id="stats-button" class="text-button" type="button">Voir les statistiques →</button><div id="staff-stats" class="staff-stats"></div></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="trust-strip"><span>Des demandes au bon endroit, au bon moment.</span><span class="trust-tag">FIXIT CAMPUS <b>●</b> SERVICE DE PROXIMITÉ</span></section>
+  </main>
+
+  <dialog id="ticket-dialog" class="modal">
+    <div class="modal-heading"><div><p class="eyebrow">NOUVEAU TICKET</p><h2>Décrivez le problème</h2></div><button class="icon-button" data-close="ticket-dialog" type="button" aria-label="Fermer">×</button></div>
+    <form id="ticket-form" class="form-stack">
+      <label>Titre<input name="title" required minlength="4" maxlength="160" placeholder="Ex. Projecteur en panne en salle B12"></label>
+      <label>Description<textarea name="description" rows="4" required minlength="10" maxlength="5000" placeholder="Décrivez le problème et les conséquences…"></textarea></label>
+      <div class="field-row"><label>Catégorie<select name="category_id" required></select></label><label>Priorité<select name="priority"><option value="faible">Faible</option><option value="normale" selected>Normale</option><option value="elevee">Élevée</option><option value="urgente">Urgente</option></select></label></div>
+      <div class="field-row"><label>Bâtiment<select name="building_id" required></select></label><label>Zone ou étage<select name="location_id" required></select></label></div>
+      <label class="checkbox-label"><input name="recurring" type="checkbox"> Le problème est récurrent</label>
+      <label>Photo ou document <span class="label-hint">JPG, PNG, WEBP ou PDF · 5 Mo max.</span><input name="file" type="file" accept=".jpg,.jpeg,.png,.webp,.pdf,image/jpeg,image/png,image/webp,application/pdf"></label>
+      <p class="form-message" id="ticket-message" aria-live="polite"></p>
+      <button class="button button-primary full-width" type="submit">Envoyer le signalement <span>→</span></button>
+    </form>
+  </dialog>
+
+  <dialog id="detail-dialog" class="modal modal-wide">
+    <div id="ticket-detail"></div>
+  </dialog>
+
+  <dialog id="notifications-dialog" class="modal">
+    <div class="modal-heading"><div><p class="eyebrow">ACTUALITÉS</p><h2>Notifications</h2></div><button class="icon-button" data-close="notifications-dialog" type="button" aria-label="Fermer">×</button></div>
+    <div id="notifications-list"></div>
+    <button id="read-all-button" class="text-button" type="button">Tout marquer comme lu</button>
+  </dialog>
+
+  <dialog id="profile-dialog" class="modal">
+    <div class="modal-heading"><div><p class="eyebrow">VOTRE COMPTE</p><h2>Profil</h2></div><button class="icon-button" data-close="profile-dialog" type="button" aria-label="Fermer">×</button></div>
+    <form id="profile-form" class="form-stack">
+      <div class="field-row"><label>Prénom<input name="first_name" required maxlength="80"></label><label>Nom<input name="last_name" required maxlength="80"></label></div>
+      <label>Email universitaire<input id="profile-email" type="email" disabled></label>
+      <button class="button button-primary full-width" type="submit">Enregistrer le profil</button>
+      <div class="divider"></div>
+      <label>Mot de passe actuel<input name="current_password" type="password" autocomplete="current-password"></label>
+      <label>Nouveau mot de passe <span class="label-hint">10 caractères minimum</span><input name="new_password" type="password" minlength="10" autocomplete="new-password"></label>
+      <p id="profile-message" class="form-message" aria-live="polite"></p>
+      <button id="password-button" class="button button-quiet" type="button">Changer le mot de passe</button>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <footer><span>FixIt Campus</span><span>Un campus mieux entretenu, ensemble.</span></footer>
+</body>
+</html>

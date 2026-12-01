@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{status_code}} — {{status_text}} | FixIt Campus</title>
+  <style>
+    :root { color-scheme: light; font-family: system-ui, sans-serif; color: #18332e; background: #f2f6f4; }
+    body { min-height: 100vh; margin: 0; display: grid; place-items: center; }
+    main { width: min(560px, calc(100% - 40px)); padding: 42px; border: 1px solid #d4e2dc; border-radius: 20px; background: white; box-shadow: 0 18px 50px #18332e12; }
+    .brand { color: #28745f; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+    .code { margin: 28px 0 0; color: #28745f; font-size: 14px; font-weight: 700; }
+    h1 { margin: 8px 0 12px; font-size: clamp(28px, 7vw, 42px); }
+    p { line-height: 1.6; }
+    a { display: inline-block; margin-top: 18px; padding: 12px 18px; border-radius: 10px; color: white; background: #28745f; text-decoration: none; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="brand">FixIt Campus</div>
+    <p class="code">Erreur HTTP {{status_code}}</p>
+    <h1>{{status_text}}</h1>
+    <p>{{message}}</p>
+    <a href="/">Retour à l’accueil</a>
+  </main>
+</body>
+</html>
